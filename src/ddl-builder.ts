@@ -1,18 +1,11 @@
 import { ColumnOptions, ColumnType, DataDefinitionBuilder } from '@riao/dbal';
 import { MySqlBuilder } from './sql-builder';
 import { MySqlQueryBuilder } from './query-builder';
+import { mysqlColumnTypes } from './column-types';
 
 export class MySqlDataDefinitionBuilder extends DataDefinitionBuilder {
 	protected queryBuilderType = MySqlQueryBuilder;
-
-	public constructor() {
-		super();
-
-		this.columnTypes = <any>{
-			...this.columnTypes,
-			TIMESTAMP: 'DATETIME',
-		};
-	}
+	protected columnTypes = <any>{ ...mysqlColumnTypes };
 
 	public createTableColumn(column: ColumnOptions): this {
 		if (column.type === ColumnType.UUID) {
